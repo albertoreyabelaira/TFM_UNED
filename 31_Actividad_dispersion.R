@@ -96,6 +96,11 @@ tramos <- data.frame(
 
 tramos$porcentaje <- tramos$frecuencia * 100
 
+tramos$tramo <- factor(tramos$tramo, 
+                       levels = c("0–0.5", "0.5–1", "1–1.5", "1.5–2",
+                                  "2–2.5", "2.5–3", "3–3.5", "3.5–4", 
+                                  "4–4.5", "4.5–5", "5–7.5", "7.5–10", "10+"))
+
 media_idx <- which.min(abs(tramos$salario - media))
 mediana_idx <- which.min(abs(tramos$salario - mediana))
 
